@@ -49,7 +49,7 @@
     transition: all 0.4s ease;
   }
   nav.scrolled {
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.95);
     backdrop-filter: blur(20px);
     padding: 14px 60px;
     border-bottom: 1px solid rgba(14, 165, 233, 0.15);
@@ -61,6 +61,7 @@
     color: white;
     text-decoration: none;
     display: flex; align-items: center; gap: 10px;
+    z-index: 1002;
   }
   .nav-logo-icon {
     width: 36px; height: 36px;
@@ -68,6 +69,15 @@
     border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 1.1rem;
+  }
+  .mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 1002;
   }
   .nav-links {
     display: flex; align-items: center; gap: 36px;
@@ -122,6 +132,7 @@
     max-width: 1200px; margin: 0 auto;
     padding: 120px 60px 80px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    width: 100%;
   }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
@@ -147,12 +158,14 @@
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
   .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-size: clamp(2.2rem, 8vw, 4.2rem);
     font-weight: 800;
     line-height: 1.1;
     color: white;
     margin-bottom: 24px;
     animation: fadeSlideUp 0.9s 0.1s ease both;
+    word-break: break-word; 
+    hyphens: auto;
   }
   .hero-title span {
     background: linear-gradient(135deg, var(--thomco-blue), var(--sky-blue));
@@ -204,6 +217,7 @@
     padding-top: 40px;
     border-top: 1px solid rgba(255,255,255,0.1);
     animation: fadeSlideUp 1.2s 0.4s ease both;
+    flex-wrap: wrap;
   }
   .stat { text-align: center; }
   .stat-num {
@@ -292,7 +306,7 @@
 
   /* ─── SECTION BASE ─── */
   section { padding: 100px 60px; }
-  .container { max-width: 1200px; margin: 0 auto; }
+  .container { max-width: 1200px; margin: 0 auto; width: 100%; }
   .section-tag {
     display: inline-flex; align-items: center; gap: 8px;
     color: var(--thomco-blue);
@@ -307,11 +321,12 @@
   }
   .section-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-size: clamp(2rem, 6vw, 3rem);
     font-weight: 800;
     color: var(--charcoal-navy);
     line-height: 1.15;
     margin-bottom: 16px;
+    word-break: break-word;
   }
   .section-title.light { color: white; }
   .section-desc {
@@ -329,6 +344,7 @@
     overflow: hidden;
     border-top: 1px solid rgba(14,165,233,0.2);
     border-bottom: 1px solid rgba(14,165,233,0.2);
+    width: 100%;
   }
   .ticker-track {
     display: flex; gap: 60px;
@@ -487,6 +503,11 @@
     display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
     align-items: center; position: relative; z-index: 1;
   }
+  /* Explicit left alignment to fix layout drift */
+  .why-content-wrapper {
+    text-align: left;
+    width: 100%;
+  }
   .why-features {
     display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
     margin-top: 40px;
@@ -497,6 +518,7 @@
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 12px;
     transition: all 0.3s;
+    text-align: left; /* Ensure inner alignment */
   }
   .why-feat:hover { border-color: rgba(14,165,233,0.4); background: rgba(14,165,233,0.06); }
   .why-feat-icon { font-size: 1.6rem; margin-bottom: 12px; }
@@ -571,10 +593,14 @@
     cursor: pointer;
     position: relative;
     background: var(--off-white);
+    transform: translateZ(0); /* Prevent clipping issues */
   }
   .gallery-item img {
-    width: 100%; display: block;
+    width: 100%; 
+    height: auto; 
+    display: block;
     transition: transform 0.4s ease;
+    object-fit: cover;
   }
   .gallery-item:hover img { transform: scale(1.05); }
   .gallery-item-overlay {
@@ -589,23 +615,11 @@
     color: white; font-size: 0.85rem; font-weight: 600;
     display: flex; align-items: center; gap: 6px;
   }
-  .gallery-placeholder {
-    width: 100%;
-    aspect-ratio: 4/3;
-    background: linear-gradient(135deg, #1E293B, #0F172A);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: rgba(255,255,255,0.3);
-    font-size: 2rem;
-    gap: 8px;
-  }
-  .gallery-placeholder span { font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; }
-  .gallery-tall { aspect-ratio: 3/4 !important; }
-  .gallery-wide { aspect-ratio: 16/9 !important; }
   .gallery-cta { text-align: center; margin-top: 48px; }
 
   /* ─── TESTIMONIALS ─── */
   #testimonials { background: var(--off-white); }
-  .testimonials-track-wrapper { overflow: hidden; margin-top: 56px; }
+  .testimonials-track-wrapper { overflow: hidden; margin-top: 56px; width: 100%; }
   .testimonials-track {
     display: flex; gap: 24px;
     animation: scrollTestimonials 30s linear infinite;
@@ -694,9 +708,10 @@
     color: white;
     margin-bottom: 16px;
     position: relative;
+    word-break: break-word;
   }
   .cta-band-sub { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 40px; position: relative; }
-  .cta-band-actions { display: flex; gap: 16px; justify-content: center; position: relative; }
+  .cta-band-actions { display: flex; gap: 16px; justify-content: center; position: relative; flex-wrap: wrap; }
   .btn-white {
     background: white;
     color: var(--thomco-blue);
@@ -728,7 +743,6 @@
     display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
     margin-top: 56px;
   }
-  .contact-info { }
   .contact-item {
     display: flex; gap: 16px; align-items: flex-start;
     padding: 20px;
@@ -746,7 +760,7 @@
     font-size: 1.1rem;
   }
   .contact-label { font-size: 0.78rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-  .contact-value { font-weight: 600; color: var(--charcoal-navy); font-size: 0.95rem; text-decoration: none; }
+  .contact-value { font-weight: 600; color: var(--charcoal-navy); font-size: 0.95rem; text-decoration: none; word-break: break-word; }
   .contact-value:hover { color: var(--thomco-blue); }
   .contact-form-card {
     background: var(--off-white);
@@ -854,7 +868,7 @@
     flex-wrap: wrap; gap: 12px;
   }
   .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.3); }
-  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links { display: flex; gap: 24px; flex-wrap: wrap; }
   .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
   .footer-bottom-links a:hover { color: var(--sky-blue); }
   .abn-text { font-size: 0.78rem; color: rgba(255,255,255,0.25); margin-top: 4px; }
@@ -888,13 +902,40 @@
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     nav.scrolled { padding: 12px 24px; }
-    .nav-links { display: none; }
+    
+    .mobile-menu-btn { display: block; }
+    
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      height: 100vh;
+      width: 280px;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 100px 40px;
+      transition: right 0.3s ease;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+      border-left: 1px solid rgba(14, 165, 233, 0.15);
+    }
+    
+    .nav-links.active { right: 0; }
+    .nav-links li { width: 100%; margin-bottom: 20px; }
+    .nav-links a { font-size: 1.1rem; }
+
     section { padding: 70px 24px; }
     #brands { padding: 50px 24px; }
     footer { padding: 48px 24px; }
-    .hero-content { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    .hero-content { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 40px; }
     .hero-right { display: none; }
     .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    
+    /* Ensure Left Alignment Fixes for Text Wraps */
+    .section-title, .section-desc, .why-content-wrapper { text-align: left; max-width: 100%; }
+
     .services-grid { grid-template-columns: 1fr 1fr; }
     .why-features { grid-template-columns: 1fr; }
     .gallery-masonry { columns: 2; }
@@ -902,32 +943,35 @@
     .brands-inner { gap: 32px; }
     .about-img-float2 { display: none; }
     #sticky-quote { bottom: 20px; right: 20px; padding: 12px 18px; font-size: 0.82rem; }
+    
+    .big-stat-num { font-size: 3rem; }
   }
   @media (max-width: 600px) {
     .services-grid { grid-template-columns: 1fr; }
     .gallery-masonry { columns: 1; }
     .footer-grid { grid-template-columns: 1fr; }
-    .cta-band-actions { flex-direction: column; align-items: center; }
+    .cta-band-actions { flex-direction: column; align-items: stretch; }
+    .cta-band-actions a { text-align: center; }
+    .about-features { grid-template-columns: 1fr; }
+    .small-stats { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- Scroll Progress -->
 <div id="scroll-progress"></div>
 
-<!-- Sticky Quote Button -->
 <a href="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f9fb3608-41eb-443e-9c59-1f410ad3391b" target="_blank" id="sticky-quote">
   ✦ Free Quote
 </a>
 
-<!-- ═══ NAVBAR ═══ -->
 <nav id="navbar">
   <a href="#" class="nav-logo">
     <div class="nav-logo-icon">🔷</div>
     ThomCo
   </a>
-  <ul class="nav-links">
+  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#gallery">Gallery</a></li>
@@ -937,7 +981,6 @@
   </ul>
 </nav>
 
-<!-- ═══ HERO ═══ -->
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
@@ -1007,7 +1050,6 @@
   </div>
 </section>
 
-<!-- ═══ TICKER ═══ -->
 <div id="ticker">
   <div class="ticker-track">
     <div class="ticker-item"><div class="ticker-dot"></div> <strong>Colorbond Steel Specialists</strong></div>
@@ -1018,7 +1060,6 @@
     <div class="ticker-item"><div class="ticker-dot"></div> Family Owned & Operated</div>
     <div class="ticker-item"><div class="ticker-dot"></div> <strong>Residential & Commercial</strong></div>
     <div class="ticker-item"><div class="ticker-dot"></div> ABN: 31 692 086 687</div>
-    <!-- Duplicate for seamless loop -->
     <div class="ticker-item"><div class="ticker-dot"></div> <strong>Colorbond Steel Specialists</strong></div>
     <div class="ticker-item"><div class="ticker-dot"></div> Licensed & Fully Insured</div>
     <div class="ticker-item"><div class="ticker-dot"></div> <strong>Lysaght Authorised Installer</strong></div>
@@ -1030,7 +1071,6 @@
   </div>
 </div>
 
-<!-- ═══ ABOUT ═══ -->
 <section id="about">
   <div class="container">
     <div class="about-grid">
@@ -1038,26 +1078,19 @@
         <div class="about-img-main">
           <div class="roof-illustration">
             <svg class="roof-svg" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- House silhouette -->
               <rect x="80" y="150" width="340" height="140" fill="#1E293B" rx="4"/>
-              <!-- Roof -->
               <polygon points="50,155 250,40 450,155" fill="#0EA5E9" opacity="0.9"/>
               <polygon points="50,155 250,40 450,155" fill="none" stroke="#38BDF8" stroke-width="2"/>
-              <!-- Roof lines (colorbond corrugation) -->
               <line x1="150" y1="97" x2="200" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
               <line x1="180" y1="78" x2="250" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
               <line x1="210" y1="62" x2="300" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
               <line x1="240" y1="50" x2="350" y2="150" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
               <line x1="270" y1="50" x2="400" y2="145" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
               <line x1="300" y1="55" x2="430" y2="148" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
-              <!-- Door -->
               <rect x="215" y="230" width="70" height="60" fill="#0EA5E9" opacity="0.4" rx="2"/>
-              <!-- Windows -->
               <rect x="110" y="180" width="60" height="50" fill="#38BDF8" opacity="0.25" rx="4"/>
               <rect x="330" y="180" width="60" height="50" fill="#38BDF8" opacity="0.25" rx="4"/>
-              <!-- Gutters -->
               <rect x="45" y="150" width="410" height="8" fill="#0284C7" rx="2"/>
-              <!-- Sun/glow -->
               <circle cx="420" cy="70" r="30" fill="rgba(14,165,233,0.15)"/>
               <circle cx="420" cy="70" r="20" fill="rgba(56,189,248,0.2)"/>
             </svg>
@@ -1090,7 +1123,6 @@
   </div>
 </section>
 
-<!-- ═══ SERVICES ═══ -->
 <section id="services">
   <div class="container">
     <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
@@ -1157,12 +1189,11 @@
   </div>
 </section>
 
-<!-- ═══ WHY CHOOSE US ═══ -->
 <section id="why">
   <div class="why-bg"></div>
   <div class="container">
     <div class="why-grid">
-      <div>
+      <div class="why-content-wrapper">
         <div class="section-tag" style="color:var(--sky-blue)">Why ThomCo</div>
         <h2 class="section-title light">Built on Precision.<br>Backed by Trust.</h2>
         <p class="section-desc light">We don't cut corners. From the materials we source to the finish we deliver, every ThomCo project is completed to the highest standard.</p>
@@ -1227,7 +1258,6 @@
   </div>
 </section>
 
-<!-- ═══ GALLERY ═══ -->
 <section id="gallery">
   <div class="container">
     <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
@@ -1242,79 +1272,53 @@
       <button class="filter-btn" onclick="filterGallery('residential', this)">Residential</button>
       <button class="filter-btn" onclick="filterGallery('commercial', this)">Commercial</button>
       <button class="filter-btn" onclick="filterGallery('coastal', this)">Coastal</button>
+      <button class="filter-btn" onclick="filterGallery('cleaning', this)">Cleaning & Restoration</button>
       <button class="filter-btn" onclick="filterGallery('cladding', this)">Wall Cladding</button>
     </div>
     <div class="gallery-masonry" id="gallery-grid">
 
       <div class="gallery-item reveal" data-cat="coastal residential">
-        <div class="gallery-placeholder gallery-wide" style="background:linear-gradient(135deg,#0c1a2e,#1a3a5c);">
-          <svg width="80" height="60" viewBox="0 0 80 60"><polygon points="0,55 40,5 80,55" fill="#0EA5E9" opacity="0.7"/><rect x="10" y="55" width="60" height="5" fill="#38BDF8" opacity="0.4"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Oceanfront Coastal Restoration · Surfmist Ultra</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&h=500&q=80" alt="Pristine Metal Roof">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🌊 Coastal Restoration — Surfmist Colorbond Ultra</div></div>
       </div>
 
       <div class="gallery-item reveal reveal-delay-1" data-cat="residential">
-        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#16213e);aspect-ratio:4/5;">
-          <svg width="70" height="50" viewBox="0 0 70 50"><polygon points="5,45 35,5 65,45" fill="#38BDF8" opacity="0.6"/><rect x="8" y="45" width="54" height="4" fill="#0EA5E9" opacity="0.4"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Hip & Valley Roof · Colorbond Dune</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&h=700&q=80" alt="Roof Restoration">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🏡 Hip & Valley — Colorbond Dune</div></div>
       </div>
 
       <div class="gallery-item reveal reveal-delay-2" data-cat="commercial">
-        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#0f2027,#203a43);">
-          <svg width="80" height="55" viewBox="0 0 80 55"><rect x="5" y="20" width="70" height="30" fill="#0EA5E9" opacity="0.5" rx="2"/><rect x="0" y="17" width="80" height="5" fill="#38BDF8" opacity="0.7" rx="2"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Commercial Klip-Lok 700 · Monument</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1541889028-ce7bf7e250e6?auto=format&fit=crop&w=800&h=600&q=80" alt="Commercial Roof">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🏢 Commercial Klip-Lok 700 — Monument</div></div>
       </div>
 
       <div class="gallery-item reveal" data-cat="cladding">
-        <div class="gallery-placeholder gallery-tall" style="background:linear-gradient(135deg,#1a0a2e,#2d1b69);">
-          <svg width="60" height="80" viewBox="0 0 60 80"><rect x="5" y="5" width="50" height="70" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.5"/><line x1="5" y1="20" x2="55" y2="20" stroke="#0EA5E9" stroke-width="1.5" opacity="0.6"/><line x1="5" y1="35" x2="55" y2="35" stroke="#0EA5E9" stroke-width="1.5" opacity="0.6"/><line x1="5" y1="50" x2="55" y2="50" stroke="#0EA5E9" stroke-width="1.5" opacity="0.6"/><line x1="5" y1="65" x2="55" y2="65" stroke="#0EA5E9" stroke-width="1.5" opacity="0.6"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Lysaght Dominion Wall Cladding</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&h=800&q=80" alt="Wall Cladding">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🧱 Lysaght Dominion Wall Cladding</div></div>
       </div>
 
-      <div class="gallery-item reveal reveal-delay-1" data-cat="coastal residential">
-        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#0c2340,#1a4a7a);">
-          <svg width="75" height="50" viewBox="0 0 75 50"><polygon points="5,45 37,8 70,45" fill="#0EA5E9" opacity="0.8"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Sawtell Coastal · Surfmist Clip-Lock 700</span>
-        </div>
-        <div class="gallery-item-overlay"><div class="gallery-item-label">🌊 Sawtell — Clip-Lock 700 Surfmist</div></div>
+      <div class="gallery-item reveal reveal-delay-1" data-cat="cleaning residential">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&h=500&q=80" alt="High Pressure Roof Cleaning">
+        <div class="gallery-item-overlay"><div class="gallery-item-label">✨ High-Pressure Roof Cleaning & Restoration</div></div>
       </div>
 
       <div class="gallery-item reveal reveal-delay-2" data-cat="residential">
-        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#14271a,#1e4a2e);">
-          <svg width="75" height="50" viewBox="0 0 75 50"><polygon points="0,48 37,5 75,48" fill="#38BDF8" opacity="0.6"/><polygon points="15,48 37,20 60,48" fill="#0EA5E9" opacity="0.4"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Rural New Build · Monument & Southerly</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=800&h=600&q=80" alt="Modern Metal Roof">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🏡 Rural New Build — Monument & Southerly</div></div>
       </div>
 
       <div class="gallery-item reveal" data-cat="residential">
-        <div class="gallery-placeholder gallery-wide" style="background:linear-gradient(135deg,#1a1200,#3d2b00);">
-          <svg width="80" height="55" viewBox="0 0 80 55"><polygon points="0,50 40,10 80,50" fill="#F59E0B" opacity="0.4"/><polygon points="10,50 40,18 70,50" fill="#0EA5E9" opacity="0.5"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Pyramid Roof · Colorbond Aries Metallic</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&h=500&q=80" alt="Pyramid Roof">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🔺 Pyramid Roof — Aries Metallic Colorbond</div></div>
       </div>
 
       <div class="gallery-item reveal reveal-delay-1" data-cat="commercial">
-        <div class="gallery-placeholder gallery-tall" style="background:linear-gradient(135deg,#050f1a,#0a2032);">
-          <svg width="70" height="80" viewBox="0 0 70 80"><rect x="0" y="30" width="70" height="50" fill="#0EA5E9" opacity="0.4" rx="2"/><rect x="0" y="25" width="70" height="8" fill="#38BDF8" opacity="0.6" rx="2"/><rect x="10" y="50" width="20" height="30" fill="#0284C7" opacity="0.5"/><rect x="40" y="50" width="20" height="30" fill="#0284C7" opacity="0.5"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Butterfly House Commercial · Colorbond</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&h=800&q=80" alt="Commercial Building">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🦋 Butterfly House — Commercial Project</div></div>
       </div>
 
       <div class="gallery-item reveal reveal-delay-2" data-cat="residential coastal">
-        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3050);">
-          <svg width="75" height="50" viewBox="0 0 75 50"><polygon points="5,48 37,8 70,48" fill="#38BDF8" opacity="0.7"/></svg>
-          <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Emerald Beach · Clip-Lock Surfmist</span>
-        </div>
+        <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=800&h=600&q=80" alt="Coastal Roof">
         <div class="gallery-item-overlay"><div class="gallery-item-label">🌊 Emerald Beach — Clip-Lock 700 Surfmist</div></div>
       </div>
 
@@ -1326,7 +1330,6 @@
   </div>
 </section>
 
-<!-- ═══ TESTIMONIALS ═══ -->
 <section id="testimonials">
   <div class="container">
     <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto;">
@@ -1397,7 +1400,6 @@
           <span class="platform-badge">Google</span>
         </div>
       </div>
-      <!-- Duplicate set for seamless loop -->
       <div class="testimonial-card">
         <div class="stars">★★★★★</div>
         <p class="testimonial-text">We recently engaged Thomco Roofing as one of our contractors and we can't recommend them enough! Both a professional and friendly team who provide amazing results. Will be sticking with these guys for the long run!</p>
@@ -1450,7 +1452,6 @@
   </div>
 </section>
 
-<!-- ═══ BRANDS ═══ -->
 <div id="brands">
   <div class="brands-inner">
     <span style="font-size:0.78rem;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;">Trusted Materials</span>
@@ -1463,7 +1464,6 @@
   </div>
 </div>
 
-<!-- ═══ CTA BAND ═══ -->
 <section id="cta-band">
   <div class="container">
     <h2 class="cta-band-title">Ready to Upgrade Your Roof?</h2>
@@ -1475,7 +1475,6 @@
   </div>
 </section>
 
-<!-- ═══ CONTACT ═══ -->
 <section id="contact">
   <div class="container">
     <div class="reveal">
@@ -1509,7 +1508,7 @@
           <div class="contact-icon">🕐</div>
           <div>
             <div class="contact-label">Business Hours</div>
-            <span class="contact-value">Mon – Fri &nbsp;|&nbsp; 7:00am – 5:00pm</span>
+            <span class="contact-value">Mon – Fri  |  7:00am – 5:00pm</span>
           </div>
         </div>
         <div class="contact-item reveal reveal-delay-1">
@@ -1564,7 +1563,6 @@
   </div>
 </section>
 
-<!-- ═══ FOOTER ═══ -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -1578,7 +1576,7 @@
           <a href="https://www.facebook.com/profile.php?id=100088276594235" target="_blank" class="social-btn">f</a>
           <a href="https://www.instagram.com/thomco_roofing/" target="_blank" class="social-btn">in</a>
         </div>
-        <div class="abn-text" style="margin-top:16px;">ABN: 31 692 086 687 &nbsp;|&nbsp; ACN: 692 086 687</div>
+        <div class="abn-text" style="margin-top:16px;">ABN: 31 692 086 687  |  ACN: 692 086 687</div>
         <div class="abn-text">Fully Licensed & Insured · NSW</div>
       </div>
       <div class="footer-col">
@@ -1639,6 +1637,23 @@
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─ Mobile Menu Toggle ─
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  
+  mobileMenuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+  });
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      mobileMenuBtn.textContent = '☰';
+    });
   });
 
   // ─ Reveal on scroll ─
